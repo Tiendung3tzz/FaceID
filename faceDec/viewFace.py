@@ -56,16 +56,14 @@ def get_yaw_face(frame, yaw, x1, x2, y1, y2, save_dir , count_st = 3, YAW_THRESH
             return 5
     return count_st
 
-def faceview():
+def faceview(detector=None):
     
     cap = cv2.VideoCapture(0)
     scale = 0.25
-    detector = insightface.app.FaceAnalysis(name='buffalo_l', providers=['CPUExecutionProvider'])
-    detector.prepare(ctx_id=0)
     count_st = 0
     save_dir = 'faceDec/data'
     os.makedirs(save_dir, exist_ok=True)
-    while True:
+    while True and count_st < 5:
         ret, frame = cap.read()
         if not ret:
             break
@@ -105,4 +103,4 @@ def faceview():
     cap.release()
     cv2.destroyAllWindows()
 
-faceview()
+    
